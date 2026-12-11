@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Vila Tola – dvi vilos prie Vilniaus | Šeimoms ir šventėms",
+    "description": "Dvi jaukios vilos netoli Vilniaus — iki 50 miegamų vietų. Viena su pirtimi, kita su kubilu. Tvenkinys, terasa, pilna virtuvė. Gimtadieniams, stovykloms ir šeimos šventėms."
+  },
+  "nav": {
+    "languageSwitch": "English",
+    "cta": "Kontaktai"
+  },
+  "hero": {
+    "title": "Vila Tola",
+    "tagline": "Mėgaukitės komfortu gamtoje",
+    "subhead": "Dvi identiškos vilos miške — galite nuomoti vieną arba abi. Vieta, kur visa šeima ar draugų kompanija gali pabūti kartu.",
+    "cta": "Susisiekti",
+    "image": "/img/main-background.jpg",
+    "imageAlt": "Vila Tola namas miške su terasa"
+  },
+  "about": {
+    "heading": "Vila netoli Vilniaus",
+    "intro": "Vila Tola – tai ne vienas namelis, o du veidrodiniai namai. Kiekviename — erdvi virtuvė, svetainė, terasa ir privatūs miegamieji. Idealu, kai norite pabėgti iš miesto, bet likti netoli Vilniaus.",
+    "events": ["Gimtadieniai", "Stovyklos", "Įmonių renginiai"]
+  },
+  "overview": {
+    "heading": "Dvi vilos – viena vieta",
+    "body": "Abu namai sukurti ta pačia logika: 5 miegamieji, individualūs vonios kambariai, erdvi bendroji zona ir terasa. Skirtumas tik vienas — viename namie pirtis, kitame kubilas po stogu. Galite rinktis pagal nuotaiką arba užsisakyti abu ir turėti viską.",
+    "capacity": "Iki 25 miegamų vietų viename name · iki 50 abiejuose"
+  },
+  "houses": [
+    {
+      "id": "sauna",
+      "title": "Namas su pirtimi",
+      "intro": "Viskas po vienu stogu — ruoškitės valgyti kartu, ilsėkitės terasoje, vakare — pirtis.",
+      "image": "/img/commonSpace1.jpg",
+      "imageAlt": "Namas su pirtimi — erdvi svetainė ir virtuvė",
+      "items": [
+        "5 rakinami miegamieji",
+        "Individualūs higienos kambariai",
+        "Balkonai arba terasos",
+        "Erdvi virtuvė ir svetainė",
+        "Pirtis"
+      ]
+    },
+    {
+      "id": "hot-tub",
+      "title": "Namas su kubilu",
+      "intro": "Viskas po vienu stogu — ruoškitės valgyti kartu, ilsėkitės terasoje, vakare — kubilas po dangumi.",
+      "image": "/img/commonSpace2.jpg",
+      "imageAlt": "Namas su kubilu — bendros patalpos",
+      "items": [
+        "Erdvi terasa, lauko baldai",
+        "Didelė kepsninė po stogu",
+        "Patalynė, rankšluosčiai",
+        "Iki 25 miegamų vietų",
+        "Kubilas po stogu"
+      ]
+    }
+  ],
+  "outdoors": {
+    "heading": "Bendras kiemas ir pramogos",
+    "intro": "Kiekvienas namas savarankiškas, o kiemas ir tvenkinys — bendri visiems svečiams. Diena čia niekada nebūna nuobodi.",
+    "image": "/img/activities2.jpg",
+    "imageAlt": "Tvenkinys su lieptu ir žalia aplinka",
+    "items": [
+      "Didelis tvenkinys su liepteliu",
+      "Paplūdimio tinklinio aikštelė",
+      "Pavėsinė tvenkinio pusiasalyje",
+      "Talpus parkingas"
+    ]
+  },
+  "pricing": {
+    "heading": "Kainodara",
+    "calculator": {
+      "oneHouseLabel": "Vienas namas",
+      "bothHousesLabel": "Abu namai",
+      "housesGroupLabel": "Namų skaičius",
+      "calendarLabel": "Apsistojimo datos",
+      "prevMonth": "Ankstesnis mėnuo",
+      "nextMonth": "Kitas mėnuo",
+      "selectDates": "Pasirinkite apsistojimo datas",
+      "checkInOut": "Atvykimas nuo 15:00, išvykimas iki 12:00. Ankstesnis atvykimas ar vėlesnis išvykimas galimi pagal vilos užimtumą.",
+      "nightsSingular": "nakvynė",
+      "nightsPlural": "nakvynės",
+      "totalLabel": "Iš viso",
+      "perHouse": "už vieną namą",
+      "perBothHouses": "už abu namus",
+      "longStayContact": "Savaitės ir ilgesniam vizitui kainą sutarsime asmeniškai — parašykite arba paskambinkite.",
+      "weekdayRate": 400,
+      "weekendRate": 500
+    }
+  },
+  "gallery": {
+    "heading": "Galerija",
+    "intro": "Pažvelkite į namus, terasą, tvenkinį ir erdves, kuriose gyvensite.",
+    "items": [
+      { "src": "/gallery/galleryFoto1.jpg", "alt": "Vila Tola iš šono — terasa su stogu ir stovėjimo aikštelė" },
+      { "src": "/gallery/galleryFoto2.jpg", "alt": "Vila Tola iš viršaus — terasa ir stovėjimo aikštelė" },
+      { "src": "/gallery/galleryFoto3.jpg", "alt": "Terasa su stogu ir kubilas" },
+      { "src": "/gallery/galleryFoto4.jpg", "alt": "Svetainė su židiniu ir laiptais" },
+      { "src": "/gallery/galleryFoto5.jpg", "alt": "Židinys ir laiptai į antrą aukštą" },
+      { "src": "/gallery/galleryFoto6.jpg", "alt": "Erdvi svetainė" },
+      { "src": "/gallery/galleryFoto7.jpg", "alt": "Virtuvė ir valgomasis stalas" },
+      { "src": "/gallery/galleryFoto8.jpg", "alt": "Valgomasis stalas" },
+      { "src": "/gallery/galleryFoto9.jpg", "alt": "Skliautas į antrą aukštą" },
+      { "src": "/gallery/galleryFoto10.jpg", "alt": "Antras aukštas" },
+      { "src": "/gallery/galleryFoto11.jpg", "alt": "Miegamasis su vonios kambariu ir terasa" },
+      { "src": "/gallery/galleryFoto12.jpg", "alt": "Miegamojo vonios kambarys" },
+      { "src": "/gallery/galleryFoto13.jpg", "alt": "Vaizdas pro miegamojo langą į terasą" },
+      { "src": "/gallery/galleryFoto14.jpg", "alt": "Miegamasis su balkonu" },
+      { "src": "/gallery/galleryFoto15.jpg", "alt": "Antro miegamojo vonios kambarys" },
+      { "src": "/gallery/galleryFoto16.jpg", "alt": "Vaizdas į pušis pro miegamojo langą" },
+      { "src": "/gallery/galleryFoto17.jpg", "alt": "Trečias miegamasis su balkonu" },
+      { "src": "/gallery/galleryFoto18.jpg", "alt": "Trečio miegamojo vonios kambarys" },
+      { "src": "/gallery/galleryFoto19.jpg", "alt": "Vaizdas į tvenkinį pro miegamojo langą" },
+      { "src": "/gallery/galleryFoto20.jpg", "alt": "Ketvirtas miegamasis" },
+      { "src": "/gallery/galleryFoto21.jpg", "alt": "Ketvirto miegamojo vonios kambarys" },
+      { "src": "/gallery/galleryFoto22.jpg", "alt": "Vaizdas į tvenkinį ir pavėsinę" },
+      { "src": "/gallery/galleryFoto23.jpg", "alt": "Penktas miegamasis" },
+      { "src": "/gallery/galleryFoto24.jpg", "alt": "Penkto miegamojo vonios kambarys" },
+      { "src": "/gallery/galleryFoto25.jpg", "alt": "Vaizdas į mišką pro miegamojo langą" },
+      { "src": "/gallery/galleryFoto26.jpg", "alt": "Vila Tola iš viršaus — aikštelė, tvenkinys, lieptas" },
+      { "src": "/gallery/galleryFoto27.jpg", "alt": "Pirtis" },
+      { "src": "/gallery/galleryFoto28.jpg", "alt": "Tvenkinys su lieptu" }
+    ]
+  },
+  "contact": {
+    "heading": "Kontaktai",
+    "cta": "Norite vieno namo ar abiejų? Parašykite ar paskambinkite — padėsime išsirinkti datą ir namą.",
+    "image": "/gallery/galleryFoto28.jpg",
+    "imageAlt": "Tvenkinys su lieptu",
+    "address": "Tolos g. 15, 19155 Pociūnų k., Širvintų r. sav., Lietuva",
+    "addressUrl": "https://maps.app.goo.gl/id9HDcDJqZU34SJz6",
+    "phone": "+370 676 41159",
+    "phoneHref": "tel:+37067641159",
+    "email": "tolosvila@gmail.com"
+  },
+  "footer": {
+    "copyright": "© 2026 Vila Tola"
+  }
+}

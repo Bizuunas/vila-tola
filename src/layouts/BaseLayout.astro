@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../types/site';
+
+interface Props {
+	locale: Locale;
+	title: string;
+	description: string;
+}
+
+const { locale, title, description } = Astro.props;
+const alternateLocale = locale === 'lt' ? 'en' : 'lt';
+const alternateHref = locale === 'lt' ? '/en/' : '/';
+---
+
+<!doctype html>
+<html lang={locale}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" type="image/png" href="/icons/Vila-Tola-logo.png" />
+		<link rel="alternate" hreflang={alternateLocale} href={alternateHref} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Krona+One&family=Outfit:wght@300;400;500&display=swap"
+			rel="stylesheet"
+		/>
+		<title>{title}</title>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

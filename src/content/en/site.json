@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Vila Tola – Two Villas Near Vilnius | Family Getaways",
+    "description": "Two cozy houses near Vilnius — up to 50 guests. One with a sauna, one with a hot tub. Pond, terrace, full kitchen. Ideal for birthdays, camps, and family trips."
+  },
+  "nav": {
+    "languageSwitch": "Lietuvių",
+    "cta": "Contact"
+  },
+  "hero": {
+    "title": "Vila Tola",
+    "tagline": "Enjoy comfort in nature",
+    "subhead": "Two identical houses in the forest — rent one or both. A place where family or friends can slow down together.",
+    "cta": "Contact us",
+    "image": "/img/main-background.jpg",
+    "imageAlt": "Vila Tola house in the forest with terrace"
+  },
+  "about": {
+    "heading": "Villa near Vilnius",
+    "intro": "Vila Tola isn't one cottage — it's two mirrored houses. Each has a spacious kitchen, living room, terrace, and private bedrooms. Perfect when you want to leave the city without going far from Vilnius.",
+    "events": ["Birthdays", "Camps", "Teambuildings", "Workations"]
+  },
+  "overview": {
+    "heading": "Two houses, one place",
+    "body": "Both houses follow the same layout: 5 bedrooms, private bathrooms, spacious common areas, and a terrace. The only difference — one has a sauna, the other a hot tub under the roof. Choose what fits your group, or book both and have it all.",
+    "capacity": "Up to 25 guests in one house · up to 50 in both"
+  },
+  "houses": [
+    {
+      "id": "sauna",
+      "title": "House with sauna",
+      "intro": "Everything under one roof — cook together, relax on the terrace, sauna in the evening.",
+      "image": "/img/commonSpace1.jpg",
+      "imageAlt": "Sauna house — spacious living room and kitchen",
+      "items": [
+        "5 lockable bedrooms",
+        "Private bathrooms",
+        "Balconies or terraces",
+        "Spacious kitchen and living room",
+        "Sauna"
+      ]
+    },
+    {
+      "id": "hot-tub",
+      "title": "House with hot tub",
+      "intro": "Everything under one roof — cook together, relax on the terrace, hot tub under the stars.",
+      "image": "/img/commonSpace2.jpg",
+      "imageAlt": "Hot tub house — common spaces",
+      "items": [
+        "Spacious terrace with outdoor furniture",
+        "Large barbecue under the roof",
+        "Bed linen and towels",
+        "Up to 25 sleeping places",
+        "Hot tub under the roof"
+      ]
+    }
+  ],
+  "outdoors": {
+    "heading": "Shared yard and activities",
+    "intro": "Each house is self-contained; the yard and pond are shared. There's always something to do outside.",
+    "image": "/img/activities2.jpg",
+    "imageAlt": "Pond with footbridge and green surroundings",
+    "items": [
+      "Large pond with a footbridge",
+      "Beach volleyball court",
+      "Gazebo on the pond peninsula",
+      "Large private parking"
+    ]
+  },
+  "pricing": {
+    "heading": "Pricing",
+    "calculator": {
+      "oneHouseLabel": "One house",
+      "bothHousesLabel": "Both houses",
+      "housesGroupLabel": "Number of houses",
+      "calendarLabel": "Stay dates",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "selectDates": "Select your stay dates",
+      "checkInOut": "Check-in from 15:00, check-out by 12:00. Earlier arrival or later departure may be possible depending on how busy the villa is.",
+      "nightsSingular": "night",
+      "nightsPlural": "nights",
+      "totalLabel": "Total",
+      "perHouse": "per one house",
+      "perBothHouses": "for both houses",
+      "longStayContact": "For a week or longer, we’ll agree the price with you — write or call us.",
+      "weekdayRate": 400,
+      "weekendRate": 500
+    }
+  },
+  "gallery": {
+    "heading": "Gallery",
+    "intro": "Take a look at the houses, terrace, pond, and the spaces you'll stay in.",
+    "items": [
+      { "src": "/gallery/galleryFoto1.jpg", "alt": "Vila Tola from the side — covered terrace and parking" },
+      { "src": "/gallery/galleryFoto2.jpg", "alt": "Vila Tola from above — terrace and parking" },
+      { "src": "/gallery/galleryFoto3.jpg", "alt": "Covered terrace and hot tub" },
+      { "src": "/gallery/galleryFoto4.jpg", "alt": "Living room with fireplace and stairs" },
+      { "src": "/gallery/galleryFoto5.jpg", "alt": "Fireplace and stairs to the second floor" },
+      { "src": "/gallery/galleryFoto6.jpg", "alt": "Spacious living room" },
+      { "src": "/gallery/galleryFoto7.jpg", "alt": "Kitchen and dining table" },
+      { "src": "/gallery/galleryFoto8.jpg", "alt": "Dining table" },
+      { "src": "/gallery/galleryFoto9.jpg", "alt": "Vaulted opening to the second floor" },
+      { "src": "/gallery/galleryFoto10.jpg", "alt": "Second floor" },
+      { "src": "/gallery/galleryFoto11.jpg", "alt": "Bedroom with bathroom and terrace" },
+      { "src": "/gallery/galleryFoto12.jpg", "alt": "En-suite bathroom" },
+      { "src": "/gallery/galleryFoto13.jpg", "alt": "View from bedroom window onto the terrace" },
+      { "src": "/gallery/galleryFoto14.jpg", "alt": "Bedroom with balcony" },
+      { "src": "/gallery/galleryFoto15.jpg", "alt": "Second bedroom bathroom" },
+      { "src": "/gallery/galleryFoto16.jpg", "alt": "Forest view through the bedroom window" },
+      { "src": "/gallery/galleryFoto17.jpg", "alt": "Third bedroom with balcony" },
+      { "src": "/gallery/galleryFoto18.jpg", "alt": "Third bedroom bathroom" },
+      { "src": "/gallery/galleryFoto19.jpg", "alt": "Pond view through the bedroom window" },
+      { "src": "/gallery/galleryFoto20.jpg", "alt": "Fourth bedroom" },
+      { "src": "/gallery/galleryFoto21.jpg", "alt": "Fourth bedroom bathroom" },
+      { "src": "/gallery/galleryFoto22.jpg", "alt": "View of the pond and gazebo" },
+      { "src": "/gallery/galleryFoto23.jpg", "alt": "Fifth bedroom" },
+      { "src": "/gallery/galleryFoto24.jpg", "alt": "Fifth bedroom bathroom" },
+      { "src": "/gallery/galleryFoto25.jpg", "alt": "Forest view through the bedroom window" },
+      { "src": "/gallery/galleryFoto26.jpg", "alt": "Vila Tola from above — parking, pond, footbridge" },
+      { "src": "/gallery/galleryFoto27.jpg", "alt": "Sauna" },
+      { "src": "/gallery/galleryFoto28.jpg", "alt": "Pond with footbridge" }
+    ]
+  },
+  "contact": {
+    "heading": "Contact",
+    "cta": "One house or both? Send a message or call — we'll help you pick dates and the right setup.",
+    "image": "/gallery/galleryFoto28.jpg",
+    "imageAlt": "Pond with footbridge",
+    "address": "Tolos g. 15, 19155 Pociūnų k., Širvintų r. sav., Lithuania",
+    "addressUrl": "https://maps.app.goo.gl/id9HDcDJqZU34SJz6",
+    "phone": "+370 676 41159",
+    "phoneHref": "tel:+37067641159",
+    "email": "tolosvila@gmail.com"
+  },
+  "footer": {
+    "copyright": "© 2026 Vila Tola"
+  }
+}

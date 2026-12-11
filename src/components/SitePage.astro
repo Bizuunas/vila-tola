@@ -1,0 +1,192 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from './Gallery.astro';
+import PricingCalculator from './PricingCalculator.astro';
+import { getSite } from '../lib/site';
+import type { Locale } from '../types/site';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const site = await getSite(locale);
+const otherLocale: Locale = locale === 'lt' ? 'en' : 'lt';
+const otherLocaleUrl = getRelativeLocaleUrl(otherLocale);
+
+const langFlag =
+	otherLocale === 'en'
+		? { src: '/icons/englishIcon.png', alt: 'English' }
+		: { src: '/icons/lithuaniaIcon.png', alt: 'Lietuvių' };
+---
+
+<BaseLayout locale={locale} title={site.meta.title} description={site.meta.description}>
+	<header class="site-nav">
+		<a href={locale === 'lt' ? '/' : '/en/'} aria-label="Vila Tola">
+			<img class="site-nav__logo" src="/icons/Vila-Tola-logo.png" alt="Vila Tola" width="90" height="90" />
+		</a>
+		<nav class="site-nav__links" aria-label="Primary">
+			<a href="#contact">{site.nav.cta}</a>
+			<a class="site-nav__lang" href={otherLocaleUrl} aria-label={site.nav.languageSwitch}>
+				<img src={langFlag.src} alt={langFlag.alt} width="28" height="20" />
+			</a>
+		</nav>
+	</header>
+
+	<main>
+		<section class="hero" aria-label="Hero">
+			<div class="hero__media">
+				<img src={site.hero.image} alt={site.hero.imageAlt} width="1920" height="1080" fetchpriority="high" />
+			</div>
+			<div class="hero__shade" aria-hidden="true"></div>
+			<div class="hero__content">
+				<h1 class="hero__title">{site.hero.title}</h1>
+				<p class="hero__tagline">{site.hero.tagline}</p>
+				<p class="hero__subhead">{site.hero.subhead}</p>
+				<a class="hero__cta" href="#contact">{site.hero.cta}</a>
+			</div>
+		</section>
+
+		<section class="section section--about" id="about">
+			<div class="section__inner reveal">
+				<h2 class="section__heading">{site.about.heading}</h2>
+				<p class="section__intro">{site.about.intro}</p>
+				{
+					site.about.events.length > 0 && (
+						<ul class="events">
+							{site.about.events.map((event) => (
+								<li>{event}</li>
+							))}
+						</ul>
+					)
+				}
+			</div>
+		</section>
+
+		<section class="section section--overview" id="overview">
+			<div class="section__inner reveal">
+				<h2 class="section__heading">{site.overview.heading}</h2>
+				<p class="section__body">{site.overview.body}</p>
+				{
+					site.overview.items && site.overview.items.length > 0 && (
+						<ul class="feature-list">
+							{site.overview.items.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					)
+				}
+				<p class="capacity">{site.overview.capacity}</p>
+			</div>
+		</section>
+
+		<section class="section section--houses" id="houses">
+			<div class="houses">
+				{
+					site.houses.map((house, i) => (
+						<article
+							class:list={['house', 'reveal', i % 2 === 0 ? 'house--left' : 'house--right']}
+							id={house.id}
+						>
+							<div class="house__bg">
+								<img src={house.image} alt={house.imageAlt} width="1600" height="1000" loading="lazy" />
+							</div>
+							<div class="house__shade" aria-hidden="true"></div>
+							<div class="house__inner">
+								<div class="house__copy">
+									<h3 class="house__title">{house.title}</h3>
+									<p class="house__intro">{house.intro}</p>
+									<ul class="feature-list">
+										{house.items.map((item) => (
+											<li>{item}</li>
+										))}
+									</ul>
+								</div>
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="section section--outdoors" id="outdoors">
+			<div class="outdoors__bg" aria-hidden="true">
+				<img src={site.outdoors.image} alt="" width="1600" height="1000" loading="lazy" />
+			</div>
+			<div class="outdoors__shade" aria-hidden="true"></div>
+			<div class="section__inner reveal">
+				<div class="outdoors__copy">
+					<h2 class="section__heading">{site.outdoors.heading}</h2>
+					<p class="section__intro">{site.outdoors.intro}</p>
+					<ul class="feature-list">
+						{site.outdoors.items.map((item) => <li>{item}</li>)}
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="section section--pricing" id="pricing">
+			<div class="section__inner reveal">
+				<h2 class="section__heading">{site.pricing.heading}</h2>
+				{site.pricing.intro && <p class="section__intro pricing-intro">{site.pricing.intro}</p>}
+				<PricingCalculator
+					locale={locale}
+					oneHouseLabel={site.pricing.calculator.oneHouseLabel}
+					bothHousesLabel={site.pricing.calculator.bothHousesLabel}
+					housesGroupLabel={site.pricing.calculator.housesGroupLabel}
+					calendarLabel={site.pricing.calculator.calendarLabel}
+					prevMonth={site.pricing.calculator.prevMonth}
+					nextMonth={site.pricing.calculator.nextMonth}
+					selectDates={site.pricing.calculator.selectDates}
+					checkInOut={site.pricing.calculator.checkInOut}
+					nightsSingular={site.pricing.calculator.nightsSingular}
+					nightsPlural={site.pricing.calculator.nightsPlural}
+					totalLabel={site.pricing.calculator.totalLabel}
+					perHouse={site.pricing.calculator.perHouse}
+					perBothHouses={site.pricing.calculator.perBothHouses}
+					longStayContact={site.pricing.calculator.longStayContact}
+					weekdayRate={site.pricing.calculator.weekdayRate}
+					weekendRate={site.pricing.calculator.weekendRate}
+				/>
+			</div>
+		</section>
+
+		<Gallery
+			locale={locale}
+			heading={site.gallery.heading}
+			intro={site.gallery.intro}
+			items={site.gallery.items}
+		/>
+
+		<section class="section section--contact" id="contact">
+			<div class="contact__bg" aria-hidden="true">
+				<img src={site.contact.image} alt="" width="1600" height="1000" loading="lazy" />
+			</div>
+			<div class="contact__shade" aria-hidden="true"></div>
+			<div class="section__inner reveal">
+				<div class="contact__copy">
+					<h2 class="section__heading">{site.contact.heading}</h2>
+					<p class="section__intro">{site.contact.cta}</p>
+					<ul class="contact-list">
+						<li>
+							<a href={site.contact.addressUrl} target="_blank" rel="noopener noreferrer">
+								{site.contact.address}
+							</a>
+						</li>
+						<li>
+							<a href={site.contact.phoneHref}>{site.contact.phone}</a>
+						</li>
+						<li>
+							<a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<p>{site.footer.copyright}</p>
+	</footer>
+</BaseLayout>

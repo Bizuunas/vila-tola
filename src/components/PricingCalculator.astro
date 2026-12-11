@@ -1,0 +1,383 @@
+---
+import type { Locale } from '../types/site';
+
+interface Props {
+	locale: Locale;
+	oneHouseLabel: string;
+	bothHousesLabel: string;
+	housesGroupLabel: string;
+	calendarLabel: string;
+	prevMonth: string;
+	nextMonth: string;
+	selectDates: string;
+	checkInOut: string;
+	nightsSingular: string;
+	nightsPlural: string;
+	totalLabel: string;
+	perHouse: string;
+	perBothHouses: string;
+	longStayContact: string;
+	weekdayRate: number;
+	weekendRate: number;
+}
+
+const {
+	locale,
+	oneHouseLabel,
+	bothHousesLabel,
+	housesGroupLabel,
+	calendarLabel,
+	prevMonth,
+	nextMonth,
+	selectDates,
+	checkInOut,
+	totalLabel,
+	longStayContact,
+	weekdayRate,
+	weekendRate,
+} = Astro.props;
+---
+
+<div
+	class="price-calc"
+	data-locale={locale}
+	data-weekday-rate={weekdayRate}
+	data-weekend-rate={weekendRate}
+	data-select-dates={selectDates}
+	data-long-stay-contact={longStayContact}
+>
+	<div class="price-calc__controls">
+		<div class="price-calc__calendar" data-calendar aria-label={calendarLabel}>
+			<div class="price-calc__calendar-header">
+				<button type="button" class="price-calc__calendar-nav" data-cal-prev aria-label={prevMonth}>
+					<span aria-hidden="true">‹</span>
+				</button>
+				<p class="price-calc__calendar-month" data-cal-month></p>
+				<button type="button" class="price-calc__calendar-nav" data-cal-next aria-label={nextMonth}>
+					<span aria-hidden="true">›</span>
+				</button>
+			</div>
+			<div class="price-calc__calendar-weekdays" data-cal-weekdays></div>
+			<div class="price-calc__calendar-days" data-cal-days role="grid"></div>
+			<p class="price-calc__calendar-hint" data-cal-hint>{selectDates}</p>
+			<p class="price-calc__calendar-hours">{checkInOut}</p>
+		</div>
+
+		<div class="price-calc__aside">
+			<div class="price-calc__pills" role="group" aria-label={housesGroupLabel}>
+				<button
+					type="button"
+					class="price-calc__pill is-active"
+					data-houses="one"
+					aria-pressed="true"
+				>
+					{oneHouseLabel}
+				</button>
+				<button type="button" class="price-calc__pill" data-houses="both" aria-pressed="false">
+					{bothHousesLabel}
+				</button>
+			</div>
+
+			<div class="price-calc__result" aria-live="polite">
+				<span class="price-calc__result-label">{totalLabel}</span>
+				<span class="price-calc__result-amount" data-total>—</span>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	const LONG_STAY_NIGHTS = 7;
+
+	const initPriceCalc = (calc: HTMLElement) => {
+		const locale = calc.dataset.locale ?? 'lt';
+		const weekdayRate = Number(calc.dataset.weekdayRate) || 400;
+		const weekendRate = Number(calc.dataset.weekendRate) || 500;
+		const selectDates = calc.dataset.selectDates ?? '';
+		const longStayContact = calc.dataset.longStayContact ?? '';
+
+		const housePills = calc.querySelectorAll<HTMLButtonElement>('[data-houses]');
+		const monthEl = calc.querySelector<HTMLElement>('[data-cal-month]');
+		const weekdaysEl = calc.querySelector<HTMLElement>('[data-cal-weekdays]');
+		const daysEl = calc.querySelector<HTMLElement>('[data-cal-days]');
+		const hintEl = calc.querySelector<HTMLElement>('[data-cal-hint]');
+		const prevBtn = calc.querySelector<HTMLButtonElement>('[data-cal-prev]');
+		const nextBtn = calc.querySelector<HTMLButtonElement>('[data-cal-next]');
+		const totalEl = calc.querySelector<HTMLElement>('[data-total]');
+
+		let activeHouses: 'one' | 'both' = 'one';
+		let viewYear = 0;
+		let viewMonth = 0;
+		let startDate: Date | null = null;
+		let endDate: Date | null = null;
+
+		const monthFormatter = new Intl.DateTimeFormat(locale === 'lt' ? 'lt-LT' : 'en-GB', {
+			month: 'long',
+			year: 'numeric',
+		});
+		const weekdayFormatter = new Intl.DateTimeFormat(locale === 'lt' ? 'lt-LT' : 'en-GB', {
+			weekday: 'short',
+		});
+		const rangeFormatter = new Intl.DateTimeFormat(locale === 'lt' ? 'lt-LT' : 'en-GB', {
+			day: 'numeric',
+			month: 'short',
+		});
+
+		const formatMoney = (amount: number) => (locale === 'lt' ? `${amount} €` : `€${amount}`);
+
+		const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+
+		const dateKey = (date: Date) =>
+			`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+		const parseKey = (key: string) => {
+			const [y, m, d] = key.split('-').map(Number);
+			return new Date(y, m - 1, d);
+		};
+
+		const today = startOfDay(new Date());
+
+		const isWeekendNight = (date: Date) => {
+			const day = date.getDay();
+			return day === 0 || day === 6;
+		};
+
+		const packagePrice = (nights: number, kind: 'weekday' | 'weekend') => {
+			if (nights <= 0) return 0;
+
+			const both = activeHouses === 'both';
+
+			if (nights === 1) {
+				const base = kind === 'weekday' ? weekdayRate : weekendRate;
+				return both ? base * 2 : base;
+			}
+
+			if (!both) {
+				if (kind === 'weekday') {
+					if (nights === 2) return 700;
+					return 900 + (nights - 3) * 100;
+				}
+				if (nights === 2) return 800;
+				return 1000 + (nights - 3) * 100;
+			}
+
+			if (kind === 'weekday') {
+				if (nights === 2) return 1200;
+				return 1400 + (nights - 3) * 100;
+			}
+			if (nights === 2) return 1400;
+			return 1600 + (nights - 3) * 100;
+		};
+
+		const extraNightCost = (nightNumber: number) => {
+			const both = activeHouses === 'both';
+			if (nightNumber <= 1) return 0;
+			if (nightNumber === 2) return both ? 400 : 300;
+			if (nightNumber === 3) return 200;
+			return 100;
+		};
+
+		const mixedStayPrice = (weekdayNights: number, weekendNights: number) => {
+			if (weekendNights === 0) return packagePrice(weekdayNights, 'weekday');
+			if (weekdayNights === 0) return packagePrice(weekendNights, 'weekend');
+
+			let total = packagePrice(weekdayNights, 'weekday');
+			let count = weekdayNights;
+			for (let i = 0; i < weekendNights; i += 1) {
+				count += 1;
+				total += extraNightCost(count);
+			}
+			return total;
+		};
+
+		const calculateTotal = () => {
+			if (!startDate || !endDate) {
+				return { total: 0, nights: 0, contact: false };
+			}
+
+			let weekdayNights = 0;
+			let weekendNights = 0;
+			const cursor = startOfDay(startDate);
+			const end = startOfDay(endDate);
+
+			while (cursor < end) {
+				if (isWeekendNight(cursor)) weekendNights += 1;
+				else weekdayNights += 1;
+				cursor.setDate(cursor.getDate() + 1);
+			}
+
+			const nights = weekdayNights + weekendNights;
+			if (nights >= LONG_STAY_NIGHTS) {
+				return { total: 0, nights, contact: true };
+			}
+
+			return { total: mixedStayPrice(weekdayNights, weekendNights), nights, contact: false };
+		};
+
+		const formatRangeHint = () => {
+			if (!startDate) return selectDates;
+			if (!endDate) {
+				return `${rangeFormatter.format(startDate)} — …`;
+			}
+			return `${rangeFormatter.format(startDate)} — ${rangeFormatter.format(endDate)}`;
+		};
+
+		const updateResult = () => {
+			const { total, nights, contact } = calculateTotal();
+
+			if (!totalEl) return;
+
+			totalEl.classList.toggle('is-message', contact);
+
+			if (contact) {
+				totalEl.textContent = longStayContact;
+			} else if (nights > 0) {
+				totalEl.textContent = formatMoney(total);
+			} else {
+				totalEl.textContent = '—';
+			}
+
+			if (hintEl) hintEl.textContent = formatRangeHint();
+		};
+
+		const isInRange = (date: Date) => {
+			if (!startDate || !endDate) return false;
+			const time = date.getTime();
+			return time > startDate.getTime() && time < endDate.getTime();
+		};
+
+		const renderWeekdays = () => {
+			if (!weekdaysEl) return;
+			weekdaysEl.innerHTML = '';
+
+			const monday = new Date(2024, 0, 1);
+			for (let i = 0; i < 7; i += 1) {
+				const day = new Date(monday);
+				day.setDate(monday.getDate() + i);
+				const label = document.createElement('span');
+				label.className = 'price-calc__calendar-weekday';
+				label.textContent = weekdayFormatter.format(day).replace('.', '');
+				weekdaysEl.appendChild(label);
+			}
+		};
+
+		const renderCalendar = () => {
+			if (!daysEl || !monthEl) return;
+
+			const monthDate = new Date(viewYear, viewMonth, 1);
+			monthEl.textContent = monthFormatter.format(monthDate);
+
+			daysEl.innerHTML = '';
+
+			const firstDay = new Date(viewYear, viewMonth, 1);
+			const startOffset = (firstDay.getDay() + 6) % 7;
+			const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+			for (let i = 0; i < startOffset; i += 1) {
+				const spacer = document.createElement('span');
+				spacer.className = 'price-calc__calendar-day price-calc__calendar-day--empty';
+				spacer.setAttribute('aria-hidden', 'true');
+				daysEl.appendChild(spacer);
+			}
+
+			for (let day = 1; day <= daysInMonth; day += 1) {
+				const date = new Date(viewYear, viewMonth, day);
+				const key = dateKey(date);
+				const button = document.createElement('button');
+				button.type = 'button';
+				button.className = 'price-calc__calendar-day';
+				button.dataset.date = key;
+				button.textContent = String(day);
+				button.setAttribute('role', 'gridcell');
+
+				const disabled = date < today;
+				if (disabled) {
+					button.disabled = true;
+					button.classList.add('is-disabled');
+				}
+
+				if (isWeekendNight(date)) {
+					button.classList.add('is-weekend-rate');
+				}
+
+				if (startDate && dateKey(startDate) === key) {
+					button.classList.add('is-start', 'is-selected');
+					button.setAttribute('aria-selected', 'true');
+				}
+
+				if (endDate && dateKey(endDate) === key) {
+					button.classList.add('is-end', 'is-selected');
+					button.setAttribute('aria-selected', 'true');
+				}
+
+				if (isInRange(date)) {
+					button.classList.add('is-in-range');
+				}
+
+				if (!disabled) {
+					button.addEventListener('click', () => {
+						const picked = startOfDay(parseKey(key));
+
+						if (!startDate || (startDate && endDate)) {
+							startDate = picked;
+							endDate = null;
+						} else if (picked.getTime() <= startDate.getTime()) {
+							startDate = picked;
+							endDate = null;
+						} else {
+							endDate = picked;
+						}
+
+						renderCalendar();
+						updateResult();
+					});
+				}
+
+				daysEl.appendChild(button);
+			}
+		};
+
+		housePills.forEach((pill) => {
+			pill.addEventListener('click', () => {
+				const value = pill.dataset.houses;
+				if (value !== 'one' && value !== 'both') return;
+
+				activeHouses = value;
+				housePills.forEach((p) => {
+					const isActive = p === pill;
+					p.classList.toggle('is-active', isActive);
+					p.setAttribute('aria-pressed', String(isActive));
+				});
+				updateResult();
+			});
+		});
+
+		prevBtn?.addEventListener('click', () => {
+			viewMonth -= 1;
+			if (viewMonth < 0) {
+				viewMonth = 11;
+				viewYear -= 1;
+			}
+			renderCalendar();
+		});
+
+		nextBtn?.addEventListener('click', () => {
+			viewMonth += 1;
+			if (viewMonth > 11) {
+				viewMonth = 0;
+				viewYear += 1;
+			}
+			renderCalendar();
+		});
+
+		const now = new Date();
+		viewYear = now.getFullYear();
+		viewMonth = now.getMonth();
+
+		renderWeekdays();
+		renderCalendar();
+		updateResult();
+	};
+
+	document.querySelectorAll<HTMLElement>('.price-calc').forEach(initPriceCalc);
+</script>
